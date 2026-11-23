@@ -1,2 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Virtual env
 .venv/
+
+# Tool caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Env / secrets
 .env
+.env.*
+!.env.example
+
+# Uploaded documents (local storage)
+data/uploads/

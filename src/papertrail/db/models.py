@@ -30,6 +30,17 @@ class DocumentStatus(str, enum.Enum):
     FAILED = "failed"
 
 
+class Tenant(Base):
+    __tablename__ = "tenants"
+
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
+    name: Mapped[str] = mapped_column(Text, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, server_default=func.now())
+
+    def __repr__(self):
+        return f"<Tenant(id='{self.id}', name='{self.name}')>"
+
+
 class Document(Base):
     __tablename__ = 'documents'
 
